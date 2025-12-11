@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | Markelevate</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310B981'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Inter, sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            background-image: radial-gradient(ellipse at center, hsla(148, 79%, 96%, 0.5) 0%, #ffffff 70%);
+            color: #1a202c;
+        }
+        .font-mono {
+             font-family: 'Roboto Mono', monospace;
+        }
+        .btn-cta {
+            background-color: #1a202c;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            background-color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            color: #1a202c;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #34D399, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .case-study-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s ease;
+        }
+        .case-study-card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="header" class="sticky top-0 z-50 p-4">
+        <div class="hidden md:flex justify-center">
+            <nav class="w-auto bg-white/70 backdrop-blur-lg rounded-full border border-gray-200/80 shadow-md flex items-center space-x-6 px-6 py-3">
+                <a href="index.html" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <div class="h-6 border-l border-gray-300"></div>
+                <a href="service.html" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Services</a>
+                <a href="index.html#why-us" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Why Us</a>
+                <a href="#" class="text-emerald-500 font-bold transition-colors text-sm font-medium">Case Studies</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Blog</a>
+                <div class="flex-grow"></div>
+                <a href="#footer" class="btn-cta font-semibold rounded-full px-5 py-2.5 text-sm flex items-center gap-2">
+                    Get in Touch <i data-feather="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </nav>
+        </div>
+        <div class="md:hidden bg-white/80 backdrop-blur-lg rounded-xl border border-gray-200/50 shadow-sm px-4">
+            <nav class="flex justify-between items-center py-3">
+                 <a href="index.html" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <button id="mobile-menu-button" class="p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <i data-feather="menu" class="h-6 w-6"></i>
+                </button>
+            </nav>
+            <div id="mobile-menu" class="hidden border-t border-gray-200/80 mt-2 py-2 space-y-1">
+                <a href="service.html" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Services</a>
+                <a href="index.html#why-us" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Why Us</a>
+                <a href="#" class="block text-emerald-500 font-bold transition-colors py-2 rounded-md px-3">Case Studies</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Blog</a>
+                <a href="#footer" class="block mt-2 w-full text-center btn-cta font-semibold rounded-lg px-5 py-2.5 text-sm">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-20 pb-24 md:pt-24 md:pb-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tighter">
+                    How Legendary Brands Win with <span class="gradient-text">Digital Marketing</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    Learn from the best. We've analyzed how iconic brands leverage digital strategies to dominate their industries.
+                </p>
+            </div>
+        </section>
+
+        <!-- Case Studies -->
+        <section class="container mx-auto px-4 sm:px-6 lg:px-8 space-y-12 md:space-y-16 pb-20">
+            <!-- Case Study 1: Nike -->
+            <article class="case-study-card p-8 md:p-12">
+                <h2 class="text-3xl font-bold mb-4">Nike: Building a Community, Not Just a Customer Base</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">Nike's digital strategy transcends simple advertising. They've mastered the art of community-building through apps like Nike Training Club and Nike Run Club. By providing genuine value—free workouts, training plans, and motivational content—they create an ecosystem that keeps users engaged long after a purchase. Their social media isn't just a product catalog; it's a source of inspiration, featuring stories of athletes from all walks of life. This focus on empowerment and community turns customers into lifelong fans.
+                </p>
+                <a href="https://www.nike.com/in/ntc-app" target="_blank" class="text-emerald-600 hover:text-emerald-800 font-semibold transition-colors">Learn more about the Nike Training Club App &rarr;</a>
+            </article>
+
+            <!-- Case Study 2: Airbnb -->
+            <article class="case-study-card p-8 md:p-12">
+                <h2 class="text-3xl font-bold mb-4">Airbnb: The Power of User-Generated Content and Storytelling</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">Airbnb's marketing genius lies in its ability to leverage user-generated content (UGC). Their entire platform is built on trust and the stories of hosts and guests. Their social media feeds are filled with stunning photos and authentic travel experiences shared by their users, which is far more powerful than any corporate ad. They also invest heavily in content marketing, creating neighborhood guides and travel inspiration that position them as an authority on unique travel experiences, not just accommodation.
+                </p>
+                <a href="https://news.airbnb.com/inside-airbnbs-new-approach-to-marketing/" target="_blank" class="text-emerald-600 hover:text-emerald-800 font-semibold transition-colors">Read about Airbnb's marketing approach &rarr;</a>
+            </article>
+
+            <!-- Case Study 3: Glossier -->
+            <article class="case-study-card p-8 md:p-12">
+                <h2 class="text-3xl font-bold mb-4">Glossier: From a Blog to a Beauty Empire</h2>
+                <p class="text-gray-600 leading-relaxed mb-4">Glossier is a prime example of a brand born from content. It started as a beauty blog, "Into The Gloss," which built a massive, engaged community before a single product was ever sold. They listened intently to their audience's wants and needs, then created products to meet those demands. This customer-centric approach continues today. Glossier treats its customers like co-creators, featuring their photos, reposting their reviews, and making them the heroes of the brand story.
+                </p>
+                <a href="https://www.glossier.com/into-the-gloss" target="_blank" class="text-emerald-600 hover:text-emerald-800 font-semibold transition-colors">Explore the "Into The Gloss" blog &rarr;</a>
+            </article>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-white border-t border-gray-200 font-mono">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 text-sm uppercase tracking-wider">
+                <div class="col-span-2 md:col-span-3 lg:col-span-1">
+                    <a href="index.html" aria-label="Markelevate Homepage">
+                       <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                            <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                            <text x="0" y="18" class="logo-text">Markelevate</text>
+                        </svg>
+                    </a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Services</h3>
+                    <a href="service.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">All Services</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Social Media</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Performance Ads</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">SEO & Content</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Company</h3>
+                    <a href="index.html#why-us" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">About</a>
+                    <a href="casestudies.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Case Studies</a>
+                    <a href="https://blog.markelevate.in" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Blog</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Connect</h3>
+                    <a href="https://in.linkedin.com/company/markelevate-in?trk=public_profile_topcard-current-company" target="_blank" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">LinkedIn: /markelevate-in</a>
+                    <a href="https://www.instagram.com/markelevate.in/" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">Instagram: @markelevate.in</a>
+                    <a href="https://wa.me/917448512079" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">WhatsApp</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Legal</h3>
+                    <a href="PrivacyPolicy.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Privacy Policy</a>
+                    <a href="termsandcondition.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Terms</a>
+                    <a href="sitemap.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Sitemap</a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 uppercase tracking-widest">
+                <p>Copyright &copy; <span id="year"></span></p>
+                <p class="mt-4 md:mt-0">Designed & Built by Markelevate</p>
+                <p class="mt-4 md:mt-0">Salem, Tamil Nadu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markelevate | Data-Driven Digital Marketing & Personal Branding</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310B981'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Inter, sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            /* Subtle radial gradient for a "glow" effect */
+            background-image: radial-gradient(ellipse at center, hsla(148, 79%, 96%, 0.5) 0%, #ffffff 70%);
+            color: #1a202c;
+        }
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1; /* Place it behind all content */
+        }
+        .font-mono {
+             font-family: 'Roboto Mono', monospace;
+        }
+        .btn-primary {
+            background-color: #10B981; /* Emerald 500 */
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669; /* Emerald 600 */
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(16, 185, 129, 0.25);
+        }
+        .btn-secondary {
+            background-color: #f7fafc;
+            color: #2d3748;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            border-color: #10B981;
+            color: #10B981;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.05);
+        }
+        .btn-cta {
+            background-color: #1a202c;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            background-color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            color: #1a202c;
+            font-weight: 800; /* Bolder for more impact */
+            letter-spacing: -0.03em;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #34D399, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-float {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem; /* 16px */
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform-style: preserve-3d; /* Needed for 3D transform */
+        }
+        .card-float:hover {
+            background-image: linear-gradient(to bottom right, #34D399, #10B981); /* Green gradient */
+            color: white;
+            box-shadow: 0 14px 40px rgba(16, 185, 129, 0.3);
+        }
+        /* Change children element colors on hover */
+        .card-float:hover h3, .card-float:hover p {
+            color: white;
+        }
+        /* Target SVG icons specifically for color change */
+        .card-float:hover svg {
+            stroke: white;
+        }
+        .card-float:hover .traffic-light-dot {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        /* For mobile menu */
+        .menu-open {
+            display: block !important;
+        }
+
+        /* Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in {
+            opacity: 0;
+            transition: opacity 0.8s ease-in;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Header -->
+    <header id="header" class="sticky top-0 z-50 p-4">
+        <!-- Desktop Header (Pill) -->
+        <div class="hidden md:flex justify-center">
+            <nav class="w-auto bg-white/70 backdrop-blur-lg rounded-full border border-gray-200/80 shadow-md flex items-center space-x-6 px-6 py-3">
+                <a href="#" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <div class="h-6 border-l border-gray-300"></div>
+                <a href="#services" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Services</a>
+                <a href="#why-us" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Why Us</a>
+                <a href="#testimonials" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Results</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Blog</a>
+                <div class="flex-grow"></div>
+                <a href="#footer" class="btn-cta font-semibold rounded-full px-5 py-2.5 text-sm flex items-center gap-2">
+                    Get in Touch <i data-feather="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Mobile Header -->
+        <div class="md:hidden bg-white/80 backdrop-blur-lg rounded-xl border border-gray-200/50 shadow-sm px-4">
+            <nav class="flex justify-between items-center py-3">
+                 <a href="#" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <button id="mobile-menu-button" class="p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <i data-feather="menu" class="h-6 w-6"></i>
+                </button>
+            </nav>
+             <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden border-t border-gray-200/80 mt-2 py-2 space-y-1">
+                <a href="#services" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Services</a>
+                <a href="#why-us" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Why Us</a>
+                <a href="#testimonials" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Results</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Blog</a>
+                <a href="#footer" class="block mt-2 w-full text-center btn-cta font-semibold rounded-lg px-5 py-2.5 text-sm">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-20 pb-24 md:pt-24 md:pb-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 id="hero-h1" class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tighter fade-in">
+                    Elevate Your Brand with <br> <span class="gradient-text">Data-Driven</span> Digital Marketing
+                </h1>
+                <p id="hero-p" class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto fade-in">
+                    Your vision is our mission. We create smart strategies and compelling content to deliver real, measurable growth.
+                </p>
+                <div id="hero-btns" class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4 fade-in">
+                    <a href="https://api.whatsapp.com/send?phone=917448512079&text=HI" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-2 btn-primary font-semibold rounded-lg px-8 py-4 text-base">
+                        <i data-feather="phone-call" class="h-5 w-5"></i>
+                        Book a Free Strategy Call
+                    </a>
+                    <a href="Markelevate_broucher.pdf" class="w-full sm:w-auto flex items-center justify-center gap-2 btn-secondary font-semibold rounded-lg px-8 py-4 text-base">
+                        <i data-feather="download-cloud" class="h-5 w-5"></i>
+                        Download Our Pricing Deck
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who We Are -->
+        <section class="py-16 md:py-20 animate-on-scroll">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl section-title">Who We Are</h2>
+                <div class="w-20 h-1 bg-emerald-400 mx-auto mt-4 rounded"></div>
+                <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto">
+                    Based in Salem, Tamil Nadu, Markelevate is a digital marketing agency obsessed with growth. We team up with startups, small businesses, and personal brands to help them thrive online. Our secret? A blend of smart strategy, creative storytelling, and a sharp eye on performance.
+                </p>
+            </div>
+        </section>
+
+        <!-- What We Do (Services) -->
+        <section id="services" class="py-16 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 md:mb-16 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl section-title">Our Services</h2>
+                    <p class="mt-4 text-lg text-gray-600">We don’t just post. We perform.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card: Personal Branding -->
+                    <div class="card-float p-8 animate-on-scroll">
+                        <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="user" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">Personal Branding</h3>
+                        <p class="text-gray-600 transition-colors duration-400">Craft an authentic personal brand that opens doors and builds your influence.</p>
+                    </div>
+                     <!-- Service Card: Social Media Marketing -->
+                    <div class="card-float p-8 animate-on-scroll">
+                         <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="share-2" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">Social Media Marketing</h3>
+                        <p class="text-gray-600 transition-colors duration-400">We build vibrant communities around your brand and create content that gets people talking.</p>
+                    </div>
+                     <!-- Service Card: Meta Ads -->
+                    <div class="card-float p-8 animate-on-scroll">
+                         <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="facebook" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">Meta Ads</h3>
+                        <p class="text-gray-600 transition-colors duration-400">Reach the right people on Facebook & Instagram with campaigns that turn scrollers into customers.</p>
+                    </div>
+                     <!-- Service Card: Google Ads -->
+                    <div class="card-float p-8 animate-on-scroll">
+                         <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="search" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">Google Ads</h3>
+                        <p class="text-gray-600 transition-colors duration-400">Be there when it matters most. We place your brand at the top of Google searches.</p>
+                    </div>
+                     <!-- Service Card: WhatsApp Marketing -->
+                    <div class="card-float p-8 animate-on-scroll">
+                         <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="message-circle" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">WhatsApp Marketing</h3>
+                        <p class="text-gray-600 transition-colors duration-400">Connect with your audience where they are, building direct and personal relationships.</p>
+                    </div>
+                     <!-- Service Card: Website Development -->
+                    <div class="card-float p-8 animate-on-scroll">
+                         <div class="flex items-center gap-1.5 mb-5">
+                            <div class="w-3 h-3 rounded-full bg-red-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400 opacity-80 traffic-light-dot"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400 opacity-80 traffic-light-dot"></div>
+                        </div>
+                        <i data-feather="layout" class="h-8 w-8 text-emerald-500 mb-4 transition-colors duration-400"></i>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2 transition-colors duration-400">Website Development</h3>
+                        <p class="text-gray-600 transition-colors duration-400">Your website is your digital storefront. We build fast, beautiful, and conversion-focused sites.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why Choose Us -->
+        <section id="why-us" class="py-16 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl section-title">Why Choose Markelevate?</h2>
+                    <p class="mt-4 text-lg text-gray-600">We don't just promise, we prove.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6 animate-on-scroll">
+                        <i data-feather="bar-chart-2" class="h-10 w-10 mx-auto text-emerald-500 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Data-Driven Approach</h3>
+                        <p class="text-gray-600">No guesswork here. We use data to make smart decisions that boost your return on investment.</p>
+                    </div>
+                    <div class="p-6 animate-on-scroll">
+                         <i data-feather="users" class="h-10 w-10 mx-auto text-emerald-500 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">In-House Creative Team</h3>
+                        <p class="text-gray-600">From stunning visuals to compelling copy, our talented in-house team brings your brand's story to life.</p>
+                    </div>
+                    <div class="p-6 animate-on-scroll">
+                        <i data-feather="file-text" class="h-10 w-10 mx-auto text-emerald-500 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Transparent Reporting</h3>
+                        <p class="text-gray-600">You'll always know how we're doing. We provide clear, straightforward monthly reports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories -->
+        <section id="testimonials" class="py-16 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 animate-on-scroll">
+                    <h2 class="text-3xl md:text-4xl section-title">Success Stories</h2>
+                    <p class="mt-4 text-lg text-gray-600">See the results we've delivered.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card-float p-8 animate-on-scroll">
+                        <p class="text-gray-700 text-lg italic">"Markelevate helped us grow our Instagram following by 300% in 6 months. Their content strategy is top-notch."</p>
+                        <p class="mt-4 font-bold text-gray-800">— Sabari Neet Academy</p>
+                    </div>
+                    <div class="card-float p-8 animate-on-scroll">
+                        <p class="text-gray-700 text-lg italic">“Our website traffic and leads doubled within 3 months. Super professional team that genuinely cares about your success.”</p>
+                        <p class="mt-4 font-bold text-gray-800">— Local Clinic, Salem</p>
+                    </div>
+                </div>
+                <div class="text-center mt-12 animate-on-scroll">
+                    <a href="casestudies.html" class="btn-secondary font-semibold rounded-lg px-6 py-3 text-base">
+                        📚 View More Case Studies
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Get in Touch Section -->
+        <section id="contact" class="py-16 md:py-20 animate-on-scroll">
+             <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl section-title">Let's build something amazing together.</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Ready to elevate your brand? We're here to help.</p>
+                <div class="mt-10">
+                    <a href="https://api.whatsapp.com/send?phone=917448512079&text=HI" target="_blank" class="btn-primary font-semibold rounded-lg px-8 py-4 text-base">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-white border-t border-gray-200 font-mono">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 text-sm uppercase tracking-wider">
+                <!-- Brand Column -->
+                <div class="col-span-2 md:col-span-3 lg:col-span-1">
+                    <a href="#" aria-label="Markelevate Homepage">
+                       <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                            <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                            <text x="0" y="18" class="logo-text">Markelevate</text>
+                        </svg>
+                    </a>
+                </div>
+                <!-- Services Column -->
+                <div>
+                    <h3 class="font-semibold text-black">Services</h3>
+                    <a href="service.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">All Services</a>
+                    <a href="#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Social Media</a>
+                    <a href="#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Performance Ads</a>
+                    <a href="#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">SEO & Content</a>
+                </div>
+                <!-- Company Column -->
+                <div>
+                    <h3 class="font-semibold text-black">Company</h3>
+                    <a href="#why-us" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">About</a>
+                    <a href="casestudies.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Case Studies</a>
+                    <a href="https://blog.markelevate.in" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Blog</a>
+                </div>
+                <!-- Connect Column -->
+                <div>
+                    <h3 class="font-semibold text-black">Connect</h3>
+                    <a href="https://in.linkedin.com/company/markelevate-in?trk=public_profile_topcard-current-company" target="_blank" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">LinkedIn: /markelevate-in</a>
+                    <a href="https://www.instagram.com/markelevate.in/" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">Instagram: @markelevate.in</a>
+                    <a href="https://wa.me/917448512079" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">WhatsApp</a>
+                </div>
+                 <!-- Legal Column -->
+                <div>
+                    <h3 class="font-semibold text-black">Legal</h3>
+                    <a href="PrivacyPolicy.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Privacy Policy</a>
+                    <a href="termsandcondition.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Terms</a>
+                    <a href="sitemap.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Sitemap</a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 uppercase tracking-widest">
+                <p>Copyright &copy; <span id="year"></span></p>
+                <p class="mt-4 md:mt-0">Designed & Built by Markelevate</p>
+                <p class="mt-4 md:mt-0">Salem, Tamil Nadu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Feather Icons
+        feather.replace();
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Staggered on-scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const elementsToAnimate = entry.target.querySelectorAll('.animate-on-scroll');
+                    
+                    if (elementsToAnimate.length > 0) {
+                        elementsToAnimate.forEach((el, index) => {
+                            setTimeout(() => {
+                                el.classList.add('is-visible');
+                            }, index * 150); // 150ms delay between items
+                        });
+                    } else {
+                         entry.target.classList.add('is-visible');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        // Observe elements with a single animation
+        document.querySelectorAll('.animate-on-scroll').forEach(section => {
+             observer.observe(section);
+        });
+
+        // Observe parent containers for staggered animations
+        document.querySelectorAll('#services .grid, #why-us .grid, #testimonials .grid').forEach(container => {
+            container.querySelectorAll(':scope > div').forEach(child => {
+                child.classList.add('animate-on-scroll');
+            });
+            observer.observe(container);
+        });
+        
+        // Staggered hero animation
+        window.addEventListener('load', () => {
+            const heroH1 = document.getElementById('hero-h1');
+            const heroP = document.getElementById('hero-p');
+            const heroBtns = document.getElementById('hero-btns');
+            
+            setTimeout(() => heroH1.classList.add('is-visible'), 100);
+            setTimeout(() => heroP.classList.add('is-visible'), 300);
+            setTimeout(() => heroBtns.classList.add('is-visible'), 500);
+        });
+
+        // Particle Animation Script
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            particles = [];
+            // Reduce particle count on smaller screens for better performance
+            const isMobile = window.innerWidth < 768;
+            const particleDensity = isMobile ? 35000 : 20000;
+            const particleCount = Math.floor((canvas.width * canvas.height) / particleDensity);
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    radius: Math.random() * 1.5 + 1,
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+
+                // Move particle
+                p.x += p.vx;
+                p.y += p.vy;
+
+                // Bounce off edges
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                // Draw particle
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(200, 200, 200, 0.5)';
+                ctx.fill();
+
+                // Draw lines to nearby particles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const distance = Math.sqrt(Math.pow(p.x - p2.x, 2) + Math.pow(p.y - p2.y, 2));
+
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(200, 200, 200, ${1 - distance / 120})`;
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+
+        // 3D Tilt Effect for Cards
+        document.querySelectorAll('.card-float').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20; // Adjust divisor for sensitivity
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+
+        window.addEventListener('load', () => {
+            setCanvasSize();
+            createParticles();
+            animateParticles();
+        });
+
+        window.addEventListener('resize', () => {
+            setCanvasSize();
+            createParticles();
+        });
+
+    </script>
+
+</body>
+</html>

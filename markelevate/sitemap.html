@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitemap | Markelevate</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310B981'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Inter, sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .sitemap-link {
+            display: block;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .sitemap-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            color: #10B981;
+        }
+    </style>
+</head>
+<body>
+    <header id="header" class="sticky top-0 z-50 p-4">
+        <div class="hidden md:flex justify-center">
+            <nav class="w-auto bg-white/70 backdrop-blur-lg rounded-full border border-gray-200/80 shadow-md flex items-center space-x-6 px-6 py-3">
+                <a href="index.html" aria-label="Markelevate Homepage"><svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg"><style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style><text x="0" y="18" class="logo-text">Markelevate</text></svg></a>
+            </nav>
+        </div>
+    </header>
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-extrabold text-center mb-12">Sitemap</h1>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="index.html" class="sitemap-link">Home</a>
+                <a href="service.html" class="sitemap-link">Services</a>
+                <a href="casestudies.html" class="sitemap-link">Case Studies</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="sitemap-link">Blog</a>
+                <a href="PrivacyPolicy.html" class="sitemap-link">Privacy Policy</a>
+                <a href="termsandcondition.html" class="sitemap-link">Terms & Conditions</a>
+                <a href="sitemap.html" class="sitemap-link">Sitemap</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

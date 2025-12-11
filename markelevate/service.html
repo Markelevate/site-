@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Markelevate</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2310B981'/%3E%3Ctext x='50' y='72' font-size='60' font-family='Inter, sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            background-image: radial-gradient(ellipse at center, hsla(148, 79%, 96%, 0.5) 0%, #ffffff 70%);
+            color: #1a202c;
+        }
+        .font-mono {
+             font-family: 'Roboto Mono', monospace;
+        }
+        .btn-primary {
+            background-color: #10B981;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 25px rgba(16, 185, 129, 0.25);
+        }
+        .btn-cta {
+            background-color: #1a202c;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-cta:hover {
+            background-color: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .section-title {
+            color: #1a202c;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #34D399, #10B981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header id="header" class="sticky top-0 z-50 p-4">
+        <div class="hidden md:flex justify-center">
+            <nav class="w-auto bg-white/70 backdrop-blur-lg rounded-full border border-gray-200/80 shadow-md flex items-center space-x-6 px-6 py-3">
+                <a href="index.html" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <div class="h-6 border-l border-gray-300"></div>
+                <a href="index.html#services" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Services</a>
+                <a href="index.html#why-us" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Why Us</a>
+                <a href="casestudies.html" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Case Studies</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="text-gray-600 hover:text-emerald-500 transition-colors text-sm font-medium">Blog</a>
+                <div class="flex-grow"></div>
+                <a href="#footer" class="btn-cta font-semibold rounded-full px-5 py-2.5 text-sm flex items-center gap-2">
+                    Get in Touch <i data-feather="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </nav>
+        </div>
+        <div class="md:hidden bg-white/80 backdrop-blur-lg rounded-xl border border-gray-200/50 shadow-sm px-4">
+            <nav class="flex justify-between items-center py-3">
+                 <a href="index.html" aria-label="Markelevate Homepage">
+                    <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                        <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                        <text x="0" y="18" class="logo-text">Markelevate</text>
+                    </svg>
+                </a>
+                <button id="mobile-menu-button" class="p-2 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none">
+                    <i data-feather="menu" class="h-6 w-6"></i>
+                </button>
+            </nav>
+            <div id="mobile-menu" class="hidden border-t border-gray-200/80 mt-2 py-2 space-y-1">
+                <a href="index.html#services" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Services</a>
+                <a href="index.html#why-us" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Why Us</a>
+                <a href="casestudies.html" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Case Studies</a>
+                <a href="https://blog.markelevate.in" target="_blank" class="block text-gray-600 hover:text-emerald-500 transition-colors py-2 rounded-md px-3">Blog</a>
+                <a href="#footer" class="block mt-2 w-full text-center btn-cta font-semibold rounded-lg px-5 py-2.5 text-sm">Get in Touch</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-20 pb-24 md:pt-24 md:pb-32">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight tracking-tighter">
+                    Our <span class="gradient-text">Services</span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    A complete suite of digital marketing services designed to help your brand grow, engage, and convert.
+                </p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <section id="services-list" class="py-16 md:py-20">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Service: Personal Branding -->
+                    <div class="service-card p-8">
+                        <i data-feather="user" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Personal Branding</h3>
+                        <p class="text-gray-600">In today's digital world, your personal brand is your most valuable asset. We help you define your unique story, build authority in your niche, and cultivate a powerful online presence that attracts opportunities. From content strategy to reputation management, we'll make sure you stand out for all the right reasons.</p>
+                    </div>
+                    <!-- Service: Social Media Marketing -->
+                    <div class="service-card p-8">
+                        <i data-feather="share-2" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Social Media Marketing</h3>
+                        <p class="text-gray-600">It's not just about posting; it's about connecting. We create and manage dynamic social media strategies that build loyal communities, foster engagement, and turn followers into advocates for your brand. We handle everything from content creation to community management, ensuring a consistent and compelling voice across all platforms.</p>
+                    </div>
+                    <!-- Service: Meta Ads -->
+                    <div class="service-card p-8">
+                        <i data-feather="facebook" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Meta Ads</h3>
+                        <p class="text-gray-600">Harness the power of the world's largest social network. We design and execute highly targeted ad campaigns on Facebook and Instagram that reach your ideal customers. By focusing on data and continuous optimization, we ensure your ad spend delivers maximum return, driving leads, sales, and brand awareness.</p>
+                    </div>
+                    <!-- Service: Google Ads -->
+                    <div class="service-card p-8">
+                        <i data-feather="search" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Google Ads</h3>
+                        <p class="text-gray-600">Capture customers at the exact moment they're searching for what you offer. Our Google Ads experts create and manage campaigns that put your business at the top of the search results, driving high-intent traffic to your website and generating valuable leads and sales.</p>
+                    </div>
+                    <!-- Service: WhatsApp Marketing -->
+                    <div class="service-card p-8">
+                        <i data-feather="message-circle" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">WhatsApp Marketing</h3>
+                        <p class="text-gray-600">Communicate directly with your customers on the platform they use every day. We help you build a WhatsApp marketing strategy for sending personalized updates, promotions, and support messages, fostering customer loyalty and driving repeat business through direct, meaningful conversations.</p>
+                    </div>
+                    <!-- Service: Website Development -->
+                    <div class="service-card p-8">
+                        <i data-feather="layout" class="h-10 w-10 text-emerald-500 mb-4"></i>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Website Development</h3>
+                        <p class="text-gray-600">Your website is the heart of your digital presence. We design and develop beautiful, high-performance websites that are fully responsive and optimized for conversions. From simple landing pages to complex e-commerce platforms, we build digital experiences that impress your visitors and grow your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer" class="bg-white border-t border-gray-200 font-mono">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-12 text-sm uppercase tracking-wider">
+                <div class="col-span-2 md:col-span-3 lg:col-span-1">
+                    <a href="index.html" aria-label="Markelevate Homepage">
+                       <svg width="160" height="24" viewBox="0 0 160 24" xmlns="http://www.w3.org/2000/svg">
+                            <style>.logo-text { font: bold 20px Inter, sans-serif; fill: #1a202c; }</style>
+                            <text x="0" y="18" class="logo-text">Markelevate</text>
+                        </svg>
+                    </a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Services</h3>
+                    <a href="service.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">All Services</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Social Media</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Performance Ads</a>
+                    <a href="index.html#services" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">SEO & Content</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Company</h3>
+                    <a href="index.html#why-us" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">About</a>
+                    <a href="casestudies.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Case Studies</a>
+                    <a href="https://blog.markelevate.in" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Blog</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Connect</h3>
+                    <a href="https://in.linkedin.com/company/markelevate-in?trk=public_profile_topcard-current-company" target="_blank" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">LinkedIn: /markelevate-in</a>
+                    <a href="https://www.instagram.com/markelevate.in/" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300 normal-case">Instagram: @markelevate.in</a>
+                    <a href="https://wa.me/917448512079" target="_blank" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">WhatsApp</a>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-black">Legal</h3>
+                    <a href="PrivacyPolicy.html" class="block mt-4 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Privacy Policy</a>
+                    <a href="termsandcondition.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Terms</a>
+                    <a href="sitemap.html" class="block mt-2 text-gray-500 hover:text-black hover:translate-y-[-2px] transition-all duration-300">Sitemap</a>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-xs text-gray-400 uppercase tracking-widest">
+                <p>Copyright &copy; <span id="year"></span></p>
+                <p class="mt-4 md:mt-0">Designed & Built by Markelevate</p>
+                <p class="mt-4 md:mt-0">Salem, Tamil Nadu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
